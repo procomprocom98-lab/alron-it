@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alron IT Support - All-Round IT Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Sembunyikan scrollbar bawaan tapi tetap bisa digeser */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animasi garis cahaya berputar mengelilingi tombol Instagram */
+        @keyframes igSpinBeam {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .ig-beam-btn {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .ig-beam-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 280%;
+            aspect-ratio: 1 / 1;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg 260deg,
+                rgba(251, 113, 133, 0.95) 300deg,
+                rgba(251, 191, 36, 1) 335deg,
+                rgba(255, 255, 255, 1) 352deg,
+                transparent 360deg
+            );
+            transform: translate(-50%, -50%) rotate(0deg);
+            opacity: 0;
+            pointer-events: none;
+            z-index: -2;
+            transition: opacity 0.3s ease;
+        }
+
+        .ig-beam-btn::after {
+            content: "";
+            position: absolute;
+            inset: 2px;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #9333ea 0%, #db2777 50%, #f97316 100%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .ig-beam-btn.ig-glow-active::before {
+            opacity: 1;
+            animation: igSpinBeam 1.2s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <img src="Untitled.png" alt="Logo Alron IT Support" class="w-11 h-11 rounded-xl object-cover shadow-lg shadow-blue-600/20">
+                    <div>
+                        <span class="text-xl font-black tracking-tight text-slate-900">ALRON <span class="text-blue-600">IT SUPPORT</span></span>
+                        <span class="block text-[10px] tracking-widest text-slate-500 font-semibold uppercase">All-Round IT Solutions & Infrastructure</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+                    <a href="#layanan" class="hover:text-blue-600 transition">Layanan</a>
+                    <a href="#galeri" class="hover:text-blue-600 transition text-blue-600"><i class="fa-solid fa-camera mr-1"></i> Hasil Kerja</a>
+                    <a href="#keunggulan" class="hover:text-blue-600 transition">Keunggulan</a>
+                    <a href="#alur" class="hover:text-blue-600 transition">Alur Kerja</a>
+                    <a href="#konsultasi" class="hover:text-blue-600 transition">Estimasi & Konsultasi</a>
+                    <a href="#area" class="hover:text-blue-600 transition">Area Layanan</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="https://wa.me/6281213053566?text=Halo%20Alron%20IT%20Support,%20saya%20ingin%20konsultasi%20seputar%20jasa%20IT." target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-lg shadow-emerald-600/20 transition flex items-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Hubungi Kami</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-slate-700 hover:text-slate-900 p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-3">
+            <a href="#layanan" class="block text-slate-700 hover:text-blue-600 py-1.5 font-semibold">Layanan</a>
+            <a href="#galeri" class="block text-blue-600 hover:text-blue-700 py-1.5 font-semibold"><i class="fa-solid fa-camera mr-1"></i> Hasil Kerja</a>
+            <a href="#keunggulan" class="block text-slate-700 hover:text-blue-600 py-1.5 font-semibold">Keunggulan</a>
+            <a href="#alur" class="block text-slate-700 hover:text-blue-600 py-1.5 font-semibold">Alur Kerja</a>
+            <a href="#konsultasi" class="block text-slate-700 hover:text-blue-600 py-1.5 font-semibold">Estimasi & Konsultasi</a>
+            <a href="#area" class="block text-slate-700 hover:text-blue-600 py-1.5 font-semibold">Area Layanan</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6281213053566?text=Halo%20Alron%20IT%20Support,%20saya%20ingin%20konsultasi%20seputar%20jasa%20IT." target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Hubungi Kami via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden py-20 lg:py-32 bg-gradient-to-b from-blue-50/50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full text-xs font-semibold bg-blue-100 text-blue-700 border border-blue-200 mb-6 shadow-sm">
+                <i class="fa-solid fa-shield-halved"></i> Solusi CCTV & Infrastruktur IT
+            </span>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 max-w-4xl mx-auto leading-tight">
+                Ahlinya Instalasi <span class="text-blue-600">CCTV, PABX & Jaringan</span> di Jabodetabek
+            </h1>
+            <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
+                Dikerjakan langsung oleh teknisi berpengalaman (Alron Team). Solusi cepat, rapi, bergaransi, dan siap beres untuk kantor, ruko, maupun rumah Anda.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="https://wa.me/6281213053566?text=Halo%20Alron%20IT%20Support,%20saya%20mau%20konsultasi%20pemasangan%20hardware%20IT." target="_blank" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-emerald-600/20 transition flex items-center justify-center space-x-3 text-base">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>Konsultasi & Survei Gratis via WhatsApp</span>
+                </a>
+                <a href="#galeri" class="w-full sm:w-auto bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-6 py-4 rounded-xl transition flex items-center justify-center space-x-2 text-base shadow-sm">
+                    <i class="fa-solid fa-camera text-blue-600"></i>
+                    <span>Lihat Hasil Kerja Kami</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN UTAMA -->
+    <section id="layanan" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Layanan Profesional Kami</h2>
+                <p class="mt-4 text-slate-600 text-base">Pilihan layanan teknis hardware dan infrastruktur IT untuk menunjang operasional harian Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- CCTV -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-blue-500 hover:shadow-xl transition flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition shadow-sm">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Pemasangan & Setting CCTV</h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">Instalasi Kamera Analog (DVR) & IP Camera (NVR), setting online HP, perbaikan kabel putus, hingga penggantian kamera rusak.</p>
+                    </div>
+                    <a href="https://wa.me/6281213053566?text=Halo%20Alron%20IT%20Support,%20saya%20tertarik%20dengan%20jasa%20Pemasangan%20CCTV." target="_blank" class="inline-flex items-center space-x-2 text-blue-600 font-semibold text-sm hover:text-blue-700">
+                        <span>Pesan Layanan Ini</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- PABX -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-blue-500 hover:shadow-xl transition flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition shadow-sm">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Instalasi & Setting PABX</h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">Instalasi & setting unit PABX Panasonic, penarikan jalur extension kantor dan perbaikan internal line</p>
+                    </div>
+                    <a href="https://wa.me/6281213053566?text=Halo%20Alron%20IT%20Support,%20saya%20tertarik%20dengan%20jasa%20Instalasi%20PABX." target="_blank" class="inline-flex items-center space-x-2 text-blue-600 font-semibold text-sm hover:text-blue-700">
+                        <span>Pesan Layanan Ini</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- JARINGAN -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-blue-500 hover:shadow-xl transition flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition shadow-sm">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Jaringan LAN & Wi-Fi</h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">Penarikan jalur kabel rapi dan bisa menggunakan pipa, konfigurasi Router, Switch, Access Point (Ruijie, TP-Link dll).</p>
+                    </div>
+                    <a href="https://wa.me/6281213053566?text=Halo%20Alron%20IT%20Support,%20saya%20tertarik%20dengan%20jasa%20Jaringan%20LAN%20dan%20Wi-Fi." target="_blank" class="inline-flex items-center space-x-2 text-blue-600 font-semibold text-sm hover:text-blue-700">
+                        <span>Pesan Layanan Ini</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- HARDWARE -->
+                <div class="bg-white border border-slate-200 rounded-2xl p-6 hover:border-blue-500 hover:shadow-xl transition flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition shadow-sm">
+                            <i class="fa-solid fa-desktop"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Komputer & Lainnya</h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed">Setup dan perawatan PC/Laptop kantor, instal ulang dan troubleshooting perangkat keras.</p>
+                    </div>
+                    <a href="https://wa.me/6281213053566?text=Halo%20Alron%20IT%20Support,%20saya%20tertarik%20dengan%20jasa%20Komputer%20dan%20lainnya." target="_blank" class="inline-flex items-center space-x-2 text-blue-600 font-semibold text-sm hover:text-blue-700">
+                        <span>Pesan Layanan Ini</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI / HASIL KERJA LAPANGAN (HORIZONTAL SLIDER / GESER SAMPING) -->
+    <section id="galeri" class="py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Judul -->
+            <div class="mb-10">
+                <span class="text-blue-600 text-xs font-bold tracking-widest uppercase bg-blue-50 px-3 py-1 rounded-full border border-blue-200">Dokumentasi Lapangan</span>
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl mt-3">Hasil Kerja & Proyek Kami</h2>
+            </div>
+
+            <!-- Filter Tombol Kategori -->
+            <div class="flex flex-wrap gap-2 mb-8">
+                <button data-filter="all" class="filter-btn bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition shadow-md">Semua</button>
+                <button data-filter="cctv" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold transition">CCTV & NVR</button>
+                <button data-filter="pabx" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold transition">PABX</button>
+                <button data-filter="network" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold transition">Jaringan & Kabel</button>
+                <button data-filter="hardware" class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 px-4 py-2 rounded-xl text-sm font-semibold transition">Komputer & Lainnya</button>
+            </div>
+
+            <!-- Wrapper Album + Tombol Panah Kiri & Kanan -->
+            <div class="relative">
+                <!-- Tombol Geser Kiri -->
+                <button id="slider-prev" type="button" aria-label="Geser album ke kiri" class="hidden sm:flex absolute -left-3 lg:-left-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white hover:bg-blue-600 text-slate-700 hover:text-white rounded-full items-center justify-center transition shadow-lg border border-slate-200 hover:border-blue-600">
+                    <i class="fa-solid fa-chevron-left text-base"></i>
+                </button>
+
+                <!-- Tombol Geser Kanan -->
+                <button id="slider-next" type="button" aria-label="Geser album ke kanan" class="hidden sm:flex absolute -right-3 lg:-right-5 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white hover:bg-blue-600 text-slate-700 hover:text-white rounded-full items-center justify-center transition shadow-lg border border-slate-200 hover:border-blue-600">
+                    <i class="fa-solid fa-chevron-right text-base"></i>
+                </button>
+
+                <!-- Kontainer Geser Horizontal (Carousel) -->
+                <div id="gallery-container" class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth pb-4 pt-1 px-1">
+                    
+                    <!-- ALBUM 1: CCTV -->
+                    <div data-category="cctv" class="gallery-item min-w-[300px] sm:min-w-[360px] max-w-[360px] flex-shrink-0 bg-white border border-slate-200 rounded-2xl overflow-hidden group cursor-pointer hover:border-blue-500 hover:shadow-xl transition" data-project="proyek-cctv-gudang">
+                        <div class="relative overflow-hidden aspect-video bg-slate-100">
+                            <img src="covercctv.png" alt="CCTV" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-slate-900/75 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-images mr-1"></i> Album Foto
+                            </span>
+                            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                                <span class="text-xs text-white font-semibold bg-slate-900/80 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Buka Album</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">CCTV & NVR</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-3">Pemasangan CCTV Gudang & Ruko</h3>
+                            <p class="text-slate-600 text-sm mt-1">Dokumentasi proyek instalasi CCTV di beberapa lokasi.</p>
+                        </div>
+                    </div>
+
+                    <!-- ALBUM 2: Jaringan -->
+                    <div data-category="network" class="gallery-item min-w-[300px] sm:min-w-[360px] max-w-[360px] flex-shrink-0 bg-white border border-slate-200 rounded-2xl overflow-hidden group cursor-pointer hover:border-blue-500 hover:shadow-xl transition" data-project="proyek-rack-server">
+                        <div class="relative overflow-hidden aspect-video bg-slate-100">
+                            <img src="servercover.png" alt="Rack Server" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-slate-900/75 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-images mr-1"></i> Album Foto
+                            </span>
+                            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                                <span class="text-xs text-white font-semibold bg-slate-900/80 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Buka Album</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">Jaringan & Kabel</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-3">Perapian Rack Server & Switch Kantor</h3>
+                            <p class="text-slate-600 text-sm mt-1">Penataan patch panel dan kabel UTP terorganisir.</p>
+                        </div>
+                    </div>
+
+                    <!-- ALBUM 3: PABX -->
+                    <div data-category="pabx" class="gallery-item min-w-[300px] sm:min-w-[360px] max-w-[360px] flex-shrink-0 bg-white border border-slate-200 rounded-2xl overflow-hidden group cursor-pointer hover:border-blue-500 hover:shadow-xl transition" data-project="proyek-pabx">
+                        <div class="relative overflow-hidden aspect-video bg-slate-100">
+                            <img src="pabxcover.png" alt="PABX" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-slate-900/75 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-images mr-1"></i> Album Foto
+                            </span>
+                            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                                <span class="text-xs text-white font-semibold bg-slate-900/80 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Buka Album</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">PABX</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-3">Setup Unit PABX & Distribusi Extension</h3>
+                            <p class="text-slate-600 text-sm mt-1">Konfigurasi sistem komunikasi internal kantor.</p>
+                        </div>
+                    </div>
+
+                    <!-- ALBUM 4: Komputer & Lainnya -->
+                    <div data-category="hardware" class="gallery-item min-w-[300px] sm:min-w-[360px] max-w-[360px] flex-shrink-0 bg-white border border-slate-200 rounded-2xl overflow-hidden group cursor-pointer hover:border-blue-500 hover:shadow-xl transition" data-project="proyek-komputer-printer">
+                        <div class="relative overflow-hidden aspect-video bg-slate-100">
+                            <img src="pccover.png" alt="Komputer & Lainnya" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-slate-900/75 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-lg">
+                                <i class="fa-solid fa-images mr-1"></i> Album Foto
+                            </span>
+                            <div class="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition flex items-end p-4">
+                                <span class="text-xs text-white font-semibold bg-slate-900/80 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Buka Album</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">Komputer & Lainnya</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-3">Setup PC Atau Laptop</h3>
+                            <p class="text-slate-600 text-sm mt-1">PC/Laptop lemot, instal ulang, dan maintenance.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Tombol Geser Kiri & Kanan di Mobile -->
+                <div class="flex sm:hidden items-center justify-center space-x-3 mt-4">
+                    <button id="slider-prev-mobile" type="button" aria-label="Geser album ke kiri" class="w-11 h-11 bg-white hover:bg-blue-600 text-slate-700 hover:text-white rounded-full flex items-center justify-center transition shadow border border-slate-200">
+                        <i class="fa-solid fa-chevron-left text-sm"></i>
+                    </button>
+                    <button id="slider-next-mobile" type="button" aria-label="Geser album ke kanan" class="w-11 h-11 bg-white hover:bg-blue-600 text-slate-700 hover:text-white rounded-full flex items-center justify-center transition shadow border border-slate-200">
+                        <i class="fa-solid fa-chevron-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CTA Instagram di Bawah Galeri -->
+            <div class="mt-10 text-center">
+                <a href="https://www.instagram.com/alronitsupport/" target="_blank" rel="noopener noreferrer" class="ig-beam-btn inline-flex items-center space-x-2.5 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition text-sm">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span>Lihat Lainnya di Instagram Kami</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN KAMI -->
+    <section id="keunggulan" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Kenapa Memilih Alron IT Support?</h2>
+                <p class="mt-4 text-slate-600 text-base">Komitmen kami memberikan layanan teknis terbaik untuk kepuasan dan ketenangan operasional klien.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 shadow-sm"><i class="fa-solid fa-user-gear"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Teknisi Berpengalaman</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Dikerjakan langsung oleh kami yang sudah berpengalaman di bidang hardware dan infrastruktur IT.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 shadow-sm"><i class="fa-solid fa-handshake-angle"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Pekerjaan Rapi & Bergaransi</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Hasil instalasi kabel dijamin rapi menggunakan atau tanpa pipa pelindung, serta memberikan garansi pemasangan.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-6 shadow-sm"><i class="fa-solid fa-wallet"></i></div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Harga Transparan</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Estimasi biaya disampaikan secara jelas di awal sebelum pengerjaan dimulai.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALUR KERJA -->
+    <section id="alur" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Bagaimana Cara Kerjanya?</h2>
+                <p class="mt-4 text-slate-600 text-base">Proses mudah menggunakan jasa Alron IT Support dari awal hingga selesai.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-sm mb-4">1</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Konsultasi Masalah</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Hubungi kami via WhatsApp ceritakan kebutuhan atau kendala perangkat IT Anda.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-sm mb-4">2</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Estimasi Biaya</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Kami berikan rincian estimasi biaya dan jadwal pengerjaan yang disepakati.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-sm mb-4">3</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Pengerjaan di Lokasi</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Tim Alron datang ke lokasi Anda untuk instalasi, setting, atau perbaikan hardware.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm">
+                    <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-sm mb-4">4</div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Selesai & Testing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">Uji coba bersama perangkat berjalan normal, beres dan bergaransi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM KONSULTASI / ESTIMASI -->
+    <section id="konsultasi" class="py-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-xl">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Estimasi & Konsultasi Cepat</h2>
+                    <p class="text-slate-600 text-sm mt-2">Isi form singkat di bawah ini untuk terhubung ke WhatsApp kami dengan format pesan otomatis.</p>
+                </div>
+
+                <form id="wa-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Nama Anda / Perusahaan</label>
+                            <input type="text" id="client-name" required placeholder="Contoh: Bpk. Budi" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-blue-600 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Wilayah / Lokasi</label>
+                            <input type="text" id="client-city" required placeholder="Contoh: BSD Tangerang Selatan" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-blue-600 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Pilih Layanan</label>
+                            <select id="service-type" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-blue-600 text-sm">
+                                <option value="Pemasangan & Setting CCTV">Pemasangan & Setting CCTV</option>
+                                <option value="Instalasi & Setting PABX">Instalasi & Setting PABX</option>
+                                <option value="Jaringan LAN & Wi-Fi">Jaringan LAN & Wi-Fi</option>
+                                <option value="Komputer & Lainnya">Komputer & Lainnya</option>
+                                <option value="IT Hardware & Server Lainnya">IT Hardware & Server Lainnya</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Lokasi</label>
+                            <select id="location-type" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-blue-600 text-sm">
+                                <option value="Kantor / Ruko">Kantor / Ruko</option>
+                                <option value="Gudang / Pabrik">Gudang / Pabrik</option>
+                                <option value="Rumah Tinggal">Rumah Tinggal</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Detail / Keterangan Kebutuhan</label>
+                        <textarea id="client-notes" rows="4" placeholder="Tuliskan jumlah titik CCTV, jenis PABX, atau kendala komputer/perangkat lainnya..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-blue-600 text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center space-x-2 text-base">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>Kirim Konsultasi ke WhatsApp Alron</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- AREA LAYANAN & FOOTER -->
+    <section id="area" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-xl font-bold text-slate-900 mb-4"><i class="fa-solid fa-location-dot text-blue-600 mr-2"></i> Area Jangkauan Layanan Jabodetabek</h2>
+            <p class="text-slate-600 text-sm max-w-3xl mx-auto leading-relaxed">Melayani panggilan teknisi lapangan untuk seluruh wilayah Jakarta, Bogor, Depok, Tangerang, dan Bekasi (Jabodetabek).</p>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <!-- Brand -->
+            <div class="flex items-center space-x-3">
+                <img src="Untitled.png" alt="Logo Alron IT Support" class="w-10 h-10 rounded-xl object-cover">
+                <div>
+                    <span class="text-lg font-black tracking-tight text-white">ALRON <span class="text-blue-500">IT SUPPORT</span></span>
+                    <span class="block text-xs text-slate-400">All-Round IT Solutions & Infrastructure</span>
+                </div>
+            </div>
+
+            <!-- Sosial Media & Kontak -->
+            <div class="flex flex-col items-center md:items-end gap-3 text-sm text-slate-400">
+                <div class="flex items-center space-x-3">
+                    <a href="https://www.instagram.com/alronitsupport/" target="_blank" rel="noopener noreferrer" class="ig-beam-btn inline-flex items-center space-x-2 text-slate-200 hover:text-white px-3.5 py-2 rounded-xl transition">
+                        <i class="fa-brands fa-instagram text-base text-pink-200"></i>
+                        <span class="font-medium text-xs">@alronitsupport</span>
+                    </a>
+                    <a href="https://wa.me/6281213053566" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 bg-slate-800 hover:bg-emerald-600 text-slate-200 hover:text-white px-3.5 py-2 rounded-xl transition border border-slate-700 hover:border-emerald-500">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span class="font-medium text-xs">+62 812-1305-3566</span>
+                    </a>
+                </div>
+                <p class="text-xs text-slate-500">&copy; 2026 Alron IT Support.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL LIGHTBOX -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-3xl w-full overflow-hidden relative shadow-2xl">
+            <button id="lightbox-close" class="absolute top-4 right-4 z-20 w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full flex items-center justify-center transition shadow">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="relative aspect-video bg-slate-950 flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Zoom" class="max-h-full max-w-full object-contain">
+                <button id="prev-btn" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-slate-900/70 hover:bg-slate-900 text-white rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+                <button id="next-btn" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 bg-slate-900/70 hover:bg-slate-900 text-white rounded-full flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <span id="lightbox-badge" class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200"></span>
+                    <span id="lightbox-counter" class="text-xs font-semibold text-slate-500"></span>
+                </div>
+                <h3 id="lightbox-title" class="text-xl font-bold text-slate-900 mt-3"></h3>
+                <p id="lightbox-desc" class="text-slate-600 text-sm mt-2 leading-relaxed"></p>
+                <div class="mt-6 pt-4 border-t border-slate-200 flex justify-end">
+                    <a id="lightbox-wa-btn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold flex items-center space-x-2 transition shadow-lg">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Tanya Layanan Ini via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUSAT DATA ALBUM & SKRIP INTERAKTIF -->
+    <script>
+        const albumData = {
+            "proyek-cctv-gudang": {
+                badge: "CCTV & NVR",
+                items: [
+                    {
+                        img: "covercctv.png",
+                        title: "Setup CCTV",
+                        desc: "Setup CCTV HIK Vision kamera 2 MP di ruko Sawangan."
+                    },
+                    {
+                        img: "cctv1.png",
+                        title: "Tarik Kabel CCTV dan pasang Kamera",
+                        desc: "Penarikan kabel CCTV dan pemasangan kamera di Ruko Kemang Jakarta Selatan."
+                    },
+                    {
+                        img: "cctv2.png",
+                        title: "Reposisi Sudut Pandang Kamera CCTV",
+                        desc: "Reposisi Kamera CCTV disalah satu gedung Bulog di Jakarta Selatan."
+                    }
+                ]
+            },
+            "proyek-rack-server": {
+                badge: "Jaringan & Kabel",
+                items: [
+                    {
+                        img: "servercover.png",
+                        title: "Cable Management Rack Server Kantor Karawaci",
+                        desc: "Penataan rapi kabel LAN, Telepon PABX, CCTV dan lain-lain di kawasan Karawaci Kota Tangerang."
+                    },
+                    {
+                        img: "server1.png",
+                        title: "Reposisi server HIK Vision di Ruko BSD",
+                        desc: "Pekerjaan Reposisi server CCTV agar ruangan kantor tetap estetis."
+                    },
+                    {
+                        img: "server2.png",
+                        title: "Pemasangan Mini Rack Server",
+                        desc: "Pekerjaan infrastruktur IT Setup NVR CCTV dan wifi mesh di gym yang ada di Senopati Jakarta Selatan."
+                    }
+                ]
+            },
+            "proyek-pabx": {
+                badge: "PABX",
+                items: [
+                    {
+                        img: "pabxcover.png",
+                        title: "Instalasi Sentral PABX Panasonic",
+                        desc: "PABX untuk komunikasi antar ruang kantor."
+                    },
+                    {
+                        img: "pabx1.png",
+                        title: "Krimping RJ 11",
+                        desc: "Instalasi kabel telepon di server PABX."
+                    },
+                    {
+                        img: "pabx2.png",
+                        title: "Krimping RJ 11",
+                        desc: "Instalasi kabel telepon di server PABX."
+                    }
+                ]
+            },
+            "proyek-komputer-printer": {
+                badge: "Komputer & Lainnya",
+                items: [
+                    {
+                        img: "pccover.png",
+                        title: "Setup Komputer baru",
+                        desc: "Setup komputer baru untuk kebutuhan Poli gigi anak di Rumah sakit Jakarta Timur."
+                    },
+                    {
+                        img: "pc.png",
+                        title: "Setup Laptop Baru",
+                        desc: "Install ulang OS Windows dan setup software kebutuhan kantor sesuai request."
+                    },
+                    {
+                        img: "pc1.png",
+                        title: "Setup Mini PC",
+                        desc: "Setup Mini PC dan printer baru untuk operasional staff kantor."
+                    },
+                    {
+                        img: "pc2.png",
+                        title: "Setup Mini PC",
+                        desc: "Setup Mini PC dan printer baru untuk operasional staff kantor."
+                    },
+                    {
+                        img: "pc3.png",
+                        title: "Setup Mini PC",
+                        desc: "Setup Mini PC dan printer baru untuk operasional staff kantor."
+                    },
+                    {
+                        img: "pc4.png",
+                        title: "Setup Mini PC",
+                        desc: "Setup Mini PC dan printer baru untuk operasional staff kantor."
+                    },
+                    {
+                        img: "pc5.png",
+                        title: "Setup Mini PC",
+                        desc: "Setup Mini PC dan printer baru untuk operasional staff kantor."
+                    }
+                ]
+            }
+        };
+
+        // Efek garis cahaya sesaat pada tombol Instagram saat hover
+        document.querySelectorAll('.ig-beam-btn').forEach((btn) => {
+            let glowTimeout = null;
+
+            btn.addEventListener('mouseenter', () => {
+                if (glowTimeout) clearTimeout(glowTimeout);
+
+                btn.classList.remove('ig-glow-active');
+                void btn.offsetWidth;
+                btn.classList.add('ig-glow-active');
+
+                glowTimeout = setTimeout(() => {
+                    btn.classList.remove('ig-glow-active');
+                }, 2400);
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                if (glowTimeout) clearTimeout(glowTimeout);
+                btn.classList.remove('ig-glow-active');
+            });
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('fa-bars');
+            menuIcon.classList.toggle('fa-xmark');
+        });
+
+        // Form WA Handler
+        document.getElementById('wa-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const city = document.getElementById('client-city').value.trim();
+            const service = document.getElementById('service-type').value;
+            const locationType = document.getElementById('location-type').value;
+            const notes = document.getElementById('client-notes').value.trim();
+
+            let message = `*Halo Alron IT Support*, saya ingin konsultasi layanan IT:\n\n`;
+            message += `* Nama:* ${name}\n`;
+            message += `* Wilayah:* ${city}\n`;
+            message += `* Layanan:* ${service}\n`;
+            message += `* Jenis Lokasi:* ${locationType}\n`;
+            if (notes) message += `* Detail/Keluhan:* ${notes}\n`;
+            message += `\nMohon info jadwal & estimasinya. Terima kasih.`;
+
+            window.open(`https://wa.me/6281213053566?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // Horizontal Slider Navigation (Tombol Geser Kiri & Kanan Album)
+        const galleryContainer = document.getElementById('gallery-container');
+        const sliderPrev = document.getElementById('slider-prev');
+        const sliderNext = document.getElementById('slider-next');
+        const sliderPrevMobile = document.getElementById('slider-prev-mobile');
+        const sliderNextMobile = document.getElementById('slider-next-mobile');
+
+        function slideGallery(direction) {
+            galleryContainer.scrollBy({ left: direction * 380, behavior: 'smooth' });
+        }
+
+        if (sliderNext) sliderNext.addEventListener('click', () => slideGallery(1));
+        if (sliderPrev) sliderPrev.addEventListener('click', () => slideGallery(-1));
+        if (sliderNextMobile) sliderNextMobile.addEventListener('click', () => slideGallery(1));
+        if (sliderPrevMobile) sliderPrevMobile.addEventListener('click', () => slideGallery(-1));
+
+        // Filter Kategori Galeri
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-md');
+                    b.classList.add('bg-slate-100', 'text-slate-700', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-700', 'border', 'border-slate-200');
+                btn.classList.add('bg-blue-600', 'text-white', 'shadow-md');
+
+                const filterValue = btn.getAttribute('data-filter');
+                galleryItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    if (filterValue === 'all' || filterValue === itemCategory) {
+                        item.classList.remove('hidden');
+                        item.classList.add('flex-shrink-0');
+                    } else {
+                        item.classList.add('hidden');
+                        item.classList.remove('flex-shrink-0');
+                    }
+                });
+            });
+        });
+
+        // Lightbox Logic
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxBadge = document.getElementById('lightbox-badge');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxWaBtn = document.getElementById('lightbox-wa-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        let activeItems = [];
+        let currentIndex = 0;
+        let activeBadge = "";
+
+        function renderPhoto(index) {
+            if (activeItems.length === 0) return;
+            if (index < 0) index = activeItems.length - 1;
+            if (index >= activeItems.length) index = 0;
+            currentIndex = index;
+
+            const current = activeItems[currentIndex];
+            lightboxImg.src = current.img;
+            lightboxImg.alt = current.title;
+            lightboxTitle.textContent = current.title;
+            lightboxDesc.textContent = current.desc;
+            lightboxBadge.textContent = activeBadge;
+            lightboxCounter.textContent = `Foto ${currentIndex + 1} dari ${activeItems.length}`;
+
+            if (activeItems.length <= 1) {
+                prevBtn.classList.add('hidden');
+                nextBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+            }
+
+            const waText = `Halo Alron IT Support, saya melihat dokumentasi proyek "${current.title}" di website Anda dan tertarik konsultasi pemasangannya.`;
+            lightboxWaBtn.href = `https://wa.me/6281213053566?text=${encodeURIComponent(waText)}`;
+        }
+
+        galleryItems.forEach(item => {
+            const projectId = item.getAttribute('data-project');
+            
+            // Otomatis update jumlah foto di badge kartu depan
+            if (albumData[projectId]) {
+                const count = albumData[projectId].items.length;
+                const badgeEl = item.querySelector('.fa-images').parentNode;
+                if (badgeEl) badgeEl.innerHTML = `<i class="fa-solid fa-images mr-1"></i> ${count} Foto`;
+            }
+
+            item.addEventListener('click', () => {
+                if (albumData[projectId]) {
+                    activeItems = albumData[projectId].items;
+                    activeBadge = albumData[projectId].badge;
+                    renderPhoto(0);
+                    lightboxModal.classList.remove('hidden');
+                    lightboxModal.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        nextBtn.addEventListener('click', (e) => { e.stopPropagation(); renderPhoto(currentIndex + 1); });
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); renderPhoto(currentIndex - 1); });
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+            lightboxModal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
+        document.addEventListener('keydown', (e) => {
+            if (!lightboxModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') renderPhoto(currentIndex + 1);
+                if (e.key === 'ArrowLeft') renderPhoto(currentIndex - 1);
+            }
+        });
+    </script>
+</body>
+</html>
